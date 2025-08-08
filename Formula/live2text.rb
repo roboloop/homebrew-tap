@@ -1,8 +1,8 @@
 class Live2text < Formula
   desc "🎤 Speak → 💬 Live text on your Touch Bar!"
   homepage "https://github.com/roboloop/live2text"
-  url "https://github.com/roboloop/live2text/archive/refs/tags/v0.8.0.tar.gz"
-  sha256 "57a9793ec482c161074b5b5c1918ec930064b9b2c3fcce45ea002acbb03e5d99"
+  url "https://github.com/roboloop/live2text/archive/refs/tags/v0.8.1.tar.gz"
+  sha256 "be3042c5fcca787f6a2271014fa1f2c321dfeb2c49ec38c7c52703ea7890696d"
   license "MIT"
   head "https://github.com/roboloop/live2text.git", branch: "main"
 
@@ -12,7 +12,7 @@ class Live2text < Formula
   def install
     ENV["CGO_ENABLED"] = "1"
 
-    version = "v0.8.0"
+    version = "v0.8.1"
     build_time = Time.now.utc.iso8601
     go_version = Utils.safe_popen_read("go", "version").strip.sub(/^go version /, "")
     ldflags = %W[
@@ -55,6 +55,6 @@ EOS
 
   test do
     output = shell_output("#{bin}/live2text version")
-    assert_match "v0.8.0", output.lines.first
+    assert_match "v0.8.1", output.lines.first
   end
 end
