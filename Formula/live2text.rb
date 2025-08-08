@@ -17,9 +17,9 @@ class Live2text < Formula
     go_version = Utils.safe_popen_read("go", "version").strip.sub(/^go version /, "")
     ldflags = %W[
       -s -w
-      -X 'live2text/internal/env.Version=#{version}'
-      -X 'live2text/internal/env.BuildTime=#{build_time}'
-      -X 'live2text/internal/env.GoVersion=#{go_version}'
+      -X 'github.com/roboloop/live2text/internal/env.Version=#{version}'
+      -X 'github.com/roboloop/live2text/internal/env.BuildTime=#{build_time}'
+      -X 'github.com/roboloop/live2text/internal/env.GoVersion=#{go_version}'
     ]
 
     system "go", "build", "-trimpath", *std_go_args(ldflags: ldflags.join(" ")), "-o", bin/"live2text", "cmd/live2text/main.go"
