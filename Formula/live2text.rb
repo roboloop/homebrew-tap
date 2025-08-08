@@ -1,8 +1,8 @@
 class Live2text < Formula
   desc "🎤 Speak → 💬 Live text on your Touch Bar!"
   homepage "https://github.com/roboloop/live2text"
-  url "https://github.com/roboloop/live2text/archive/refs/tags/0.7.0.tar.gz"
-  sha256 "e341d44e17d4f9d93551395c0250f691e6933436c17d6365e5a1cde9d88313f6"
+  url "https://github.com/roboloop/live2text/archive/refs/tags/v0.8.0.tar.gz"
+  sha256 "57a9793ec482c161074b5b5c1918ec930064b9b2c3fcce45ea002acbb03e5d99"
   license "MIT"
   head "https://github.com/roboloop/live2text.git", branch: "main"
 
@@ -12,7 +12,7 @@ class Live2text < Formula
   def install
     ENV["CGO_ENABLED"] = "1"
 
-    version = "0.7.0"
+    version = "v0.8.0"
     build_time = Time.now.utc.iso8601
     go_version = Utils.safe_popen_read("go", "version").strip.sub(/^go version /, "")
     ldflags = %W[
@@ -27,25 +27,23 @@ class Live2text < Formula
 
   def caveats
     <<~EOS
-    ⚠️ Customizing live2text before the first run:
+      ⚙️  First-time setup for live2text:
 
-    1. Create a config file at: ~/.live2textrc
-    Example:
-      -btt-port: 12345
-      -btt-host: 127.0.0.1
+      1. Enable the Web Server in BetterTouchTool and note the listening port
 
-    2. Run installation in Better Touch Tool:
-live2text install
+      2. Install the BetterTouchTool integration:
+         live2text install [--args]
 
-    3. Run the app:
-brew services restart live2text
+      3. Start the live2text service:
+         brew services restart live2text
 
-    You can view logs with:
-      #{var}/"log/live2text.log"
-      #{var}/"log/live2text.err.log"
+      📄 Logs are available at:
+         #{var}/log/live2text.log
+         #{var}/log/live2text.err.log
 
-    📖 See: https://github.com/roboloop/live2text for full documentation.
-  EOS
+      📘 Full documentation:
+         https://github.com/roboloop/live2text
+EOS
   end
 
   service do
@@ -57,6 +55,6 @@ brew services restart live2text
 
   test do
     output = shell_output("#{bin}/live2text version")
-    assert_match "0.7.0", output.lines.first
+    assert_match "v0.8.0", output.lines.first
   end
 end
